@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReelRoom – Discover Movies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Header / Navigation ===== -->
+  <header class="navbar">
+    <a href="index.html" class="logo">REEL<span>ROOM</span></a>
+    <nav>
+      <a href="#popular">Popular</a>
+      <a href="#browse">Browse</a>
+      <a href="#favorites">Favorites</a>
+    </nav>
+  </header>
+
+  <!-- ===== Hero: Search by title + Discover button ===== -->
+  <section class="hero">
+    <h1>Find your next<br><span>favourite film</span></h1>
+    <p>Search any movie by its exact title, or let us surprise you.</p>
+
+    <form id="titleForm" class="search-box">
+      <input type="text" id="titleInput" placeholder="Enter a movie title (e.g. Inception)" required>
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    <button id="discoverBtn" class="btn btn-outline">🎲 Discover a Movie</button>
+
+    <!-- Title search / random movie result appears here -->
+    <div id="featuredResult" class="featured"></div>
+  </section>
+
+  <main class="container">
+
+    <!-- ===== Popular / Top Rated ===== -->
+    <section id="popular" class="section">
+      <div class="section-head">
+        <h2>Top Rated Picks</h2>
+        <p>All-time classics hand-picked by IMDb ID</p>
+      </div>
+      <div id="popularGrid" class="grid"></div>
+    </section>
+
+    <!-- ===== Browse by keyword ===== -->
+    <section id="browse" class="section">
+      <div class="section-head">
+        <h2>Browse by Keyword</h2>
+        <p>Type a word to see every matching movie</p>
+      </div>
+
+      <form id="keywordForm" class="search-box small">
+        <input type="text" id="keywordInput" placeholder="e.g. batman, love, star" required>
+        <button type="submit" class="btn btn-primary">Browse</button>
+      </form>
+
+      <div class="chips">
+        <button class="chip" data-word="avengers">Avengers</button>
+        <button class="chip" data-word="harry potter">Harry Potter</button>
+        <button class="chip" data-word="star wars">Star Wars</button>
+        <button class="chip" data-word="spider">Spider</button>
+        <button class="chip" data-word="toy story">Toy Story</button>
+      </div>
+
+      <div id="keywordGrid" class="grid"></div>
+      <div class="pagination" id="pagination"></div>
+    </section>
+
+    <!-- ===== Favorites (saved IMDb IDs, loaded with &i=) ===== -->
+    <section id="favorites" class="section">
+      <div class="section-head">
+        <h2>My Favorites</h2>
+        <p>Movies you saved with the ♥ button</p>
+      </div>
+      <div id="favoritesGrid" class="grid"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>ReelRoom · Movie data from the <a href="https://www.omdbapi.com/" target="_blank">OMDb API</a></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
